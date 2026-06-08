@@ -1,13 +1,6 @@
 public class EmployeeBook {
     Employee[] book = new Employee[10];
 
-    {
-        book[0] = new Employee("Ivan Ivanovich Ivanov", 1, 100);
-        book[1] = new Employee("GHB NHY nJ", 2, 200);
-        book[2] = new Employee("GHB NJH KMN", 2, 300);
-    }
-
-
     public void getAllEmployees() {
         for (Employee element : book) {
             if (element == null) {
@@ -25,12 +18,12 @@ public class EmployeeBook {
             if (element != null) {
                 sum += element.getSalary();
                 count++;
-                aveSalary = sum / count;
             } else {
                 break;
             }
-            System.out.println(aveSalary);
         }
+        aveSalary = sum / count;
+        System.out.println(aveSalary);
     }
 
     public void getTax(String type) {
@@ -63,8 +56,76 @@ public class EmployeeBook {
     public void increaseSalaryByIndex(int department, int index) {
         for (Employee element : book) {
             if (element != null) {
-
+                if (element.getDepartment() != department) {
+                    continue;
+                } else {
+                    element.setSalary((((element.getSalary() * index)) / 100) + element.getSalary());
+                    System.out.println(element.getSalary());
+                }
             }
         }
     }
+
+    public void getMaxSalary(int department, int salary) {
+        for (int i = 0; i < book.length; i++) {
+            if (book[i] != null) {
+                if (book[i].getSalary() > salary && book[i].getDepartment() == department) {
+                    System.out.printf("ID сотрудника: " + book[i].getIdEmployee() + ", ");
+                    book[i].printShortInfo();
+                    break;
+                }
+            }
+        }
+    }
+
+    public void getMinSalary(int wage, int employeeNumber) {
+        int i = 0;
+        int count = 0;
+        while (i < book.length && count < employeeNumber) {
+            if (book[i] == null) {
+                break;
+            }
+            if (book[i].getSalary() < wage) {
+                System.out.println(book[i].toString());
+                count++;
+            }
+            if (count == employeeNumber) {
+                break;
+            }
+            i++;
+        }
+    }
+
+    public boolean findEmployee(Employee employee) {
+        for (Employee element : book) {
+            if (element == null) {
+                break;
+            }
+            if (element.equals(employee)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean addEmployee(Employee newEmployee) {
+        if (newEmployee == null) return false;
+        for (int i = 0; i < book.length; i++) {
+            if (book[i] == null) {
+                book[i] = newEmployee;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public String findEmployeeId(int id) {
+        for (Employee element : book) {
+            if (element != null && element.getIdEmployee() == id) {
+                System.out.println(element.getFullName());
+            }
+        }
+        return "Сотрудника с таким id не существует.";
+    }
+
 }
